@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronegativity — Complete Learning Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #c8d5b9;
+    --sage-dark: #8a9e7a;
+    --sage-deeper: #4a6741;
+    --taupe: #a89880;
+    --taupe-light: #d4c5b0;
+    --cream: #f4f1eb;
+    --cream-dark: #e8e2d8;
+    --text-primary: #1a1a18;
+    --text-secondary: #4a4a45;
+    --text-muted: #7a7a72;
+    --white: #fafaf7;
+    --accent-green: #3d6b35;
+    --accent-warm: #7a5c3a;
+    --border: rgba(0,0,0,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(244,241,235,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    overflow-x: auto;
+  }
+  nav ul li a {
+    display: block;
+    padding: 1rem 1.1rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--accent-green); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #2d4a29 0%, #4a6741 40%, #7a9e70 100%);
+    color: white;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.88);
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .hero-authors {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.05em;
+    position: relative;
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 2rem auto 0;
+    max-width: 700px;
+    position: relative;
+  }
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .hero-link:hover {
+    background: rgba(255,255,255,0.28);
+    border-color: rgba(255,255,255,0.55);
+    color: #ffffff;
+  }
+  .hero-link svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.8;
+    flex-shrink: 0;
+  }
+  .hero-links-label {
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.3rem;
+    position: relative;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .section-num {
+    width: 36px;
+    height: 36px;
+    background: var(--accent-green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 1.5rem 0 0.6rem;
+  }
+  p { color: var(--text-secondary); margin-bottom: 0.8rem; }
+
+  /* CARDS GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+  }
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.6rem;
+  }
+  .card h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent-green);
+    margin-bottom: 0.4rem;
+  }
+  .card p { font-size: 0.9rem; margin: 0; color: var(--text-secondary); }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: #eef5e8;
+    border-left: 4px solid var(--accent-green);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .highlight.warn {
+    background: #fef9ec;
+    border-color: #c9a227;
+  }
+  .highlight.info {
+    background: #e8f0f8;
+    border-color: #3a6ea8;
+  }
+  .highlight p { margin: 0; font-size: 0.95rem; }
+  .highlight strong { color: var(--text-primary); }
+
+  /* TABLE */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    font-size: 0.9rem;
+  }
+  thead th {
+    background: var(--cream-dark);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: 0.75rem 1rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(0,0,0,0.02); }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .badge-green { background: #d4edcb; color: #2a5e22; }
+  .badge-yellow { background: #fceec2; color: #7a5a10; }
+  .badge-red { background: #fcd9d9; color: #7a2020; }
+
+  /* FORMULA */
+  .formula-box {
+    background: var(--cream-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    margin: 1.5rem 0;
+  }
+  .formula {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+  }
+  .formula-sub { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* TREND DIAGRAM */
+  .trend-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .periodic-arrows {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    margin: 1rem 0;
+  }
+  .periodic-arrows svg { width: 100%; height: 100%; }
+
+  /* SYMBOL TABLE */
+  .symbol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .symbol-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .symbol-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--accent-green);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .symbol-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+  .symbol-desc { font-size: 0.82rem; color: var(--text-muted); }
+  .symbol-when { font-size: 0.78rem; color: var(--accent-green); font-weight: 500; margin-top: 0.4rem; }
+
+  /* COMPARE BOXES */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    border-radius: 12px;
+    padding: 1.4rem;
+  }
+  .compare-card.left { background: #e8f4e6; border: 1px solid #b8d9b4; }
+  .compare-card.right { background: #eaf0f8; border: 1px solid #b4c8df; }
+  .compare-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.8rem; }
+  .compare-card ul { list-style: none; padding: 0; }
+  .compare-card ul li { font-size: 0.88rem; color: var(--text-secondary); padding: 3px 0; padding-left: 1rem; position: relative; }
+  .compare-card ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-muted); }
+
+  /* REAL WORLD CARDS */
+  .rw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .rw-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+  }
+  .rw-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .rw-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-primary); }
+  .rw-card p { font-size: 0.85rem; color: var(--text-secondary); margin: 0; }
+
+  /* KEY FACTS */
+  .key-facts {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+  .key-facts-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-green);
+    margin-bottom: 1rem;
+  }
+  .fact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .fact-row:last-child { border-bottom: none; }
+  .fact-label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    min-width: 140px;
+    flex-shrink: 0;
+  }
+  .fact-value { font-size: 0.88rem; color: var(--text-secondary); }
+
+  /* FOOTER */
+  footer {
+    background: var(--cream-dark);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--accent-green); }
+
+  /* RESOURCE CARDS */
+  .resource-card {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.3rem;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .resource-card:hover {
+    border-color: var(--sage-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .resource-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .resource-body { flex: 1; min-width: 0; }
+  .resource-title { font-weight: 600; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.3rem; }
+  .resource-desc { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.5rem; }
+  .resource-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-green);
+    background: #eef5e8;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+
+  /* SCROLL ANIMATION */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .hero { padding: 3rem 1.5rem 2.5rem; }
+    main { padding: 0 1rem 3rem; }
+    .section-title { font-size: 1.4rem; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#recall">01 Recall</a></li>
+    <li><a href="#what">02 What Is EN</a></li>
+    <li><a href="#difference">03 ΔEN</a></li>
+    <li><a href="#bonds">04 Bond Types</a></li>
+    <li><a href="#polarity">05 Polarity</a></li>
+    <li><a href="#communicate">06 Symbols</a></li>
+    <li><a href="#trends">07 Trends</a></li>
+    <li><a href="#connections">08 Connections</a></li>
+    <li><a href="#realworld">09 Real World</a></li>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#resources">Resources</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">Chemistry Learning Guide Summary</div>
+  <h1>Electronegativity</h1>
+  <p>A comprehensive study guide covering everything from electron affinity to real-world applications of electronegativity.</p>
+  <div class="hero-authors">Anav · Martin · Dorian · Devan</div>
+
+  <div class="hero-links">
+    <div class="hero-links-label">Learning Resources</div>
+
+    <a class="hero-link" href="https://phet.colorado.edu/sims/html/molecule-polarity/latest/molecule-polarity_en.html" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      EN Demonstration (PhET)
+    </a>
+
+    <a class="hero-link" href="https://lab.bret.dk/electron/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Electronegativity Monopoly
+    </a>
+
+    <a class="hero-link" href="https://create.kahoot.it/share/electronegativity/b8f97c12-36bb-4fd6-a9b7-e7e9e47d3b05" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Electronegativity Kahoot
+    </a>
+
+    <a class="hero-link" href="https://quizlet.com/ca/961543821/electronegativity-flash-cards/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Flash Cards (Quizlet)
+    </a>
+
+    <a class="hero-link" href="https://www.chemfiesta.org/2015/01/14/electronegativity-and-polarity-practice/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Worksheet
+    </a>
+
+    <a class="hero-link" href="https://www.chemfiesta.org/2015/01/14/electronegativity-and-polarity-practice/#more-1022" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      Worksheet Answers
+    </a>
+
+    <a class="hero-link" href="https://www.khanacademy.org/science/ap-chemistry-beta/x2eef969c74e0d802:atomic-structure-and-properties/x2eef969c74e0d802:periodic-trends/a/periodic-table-trends-ionization-energy" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Periodic Table Trends Review
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- SECTION 01: RECALL -->
+<section id="recall" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">Recall — Electron Affinity</h2>
+  </div>
+
+  <p>Before studying electronegativity, it's essential to recall <strong>electron affinity</strong> — a closely related periodic trend from Unit 1.</p>
+
+  <div class="highlight">
+    <p><strong>Electron Affinity (EA)</strong> is the energy released when a neutral atom gains an electron to form an anion.</p>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card left">
+      <h4>✓ Correct Definition</h4>
+      <ul>
+        <li>Energy released when a neutral atom gains an electron</li>
+        <li>Results in the formation of an anion (negative ion)</li>
+        <li>Measured quantitatively in kJ/mol</li>
+      </ul>
+    </div>
+    <div class="compare-card right">
+      <h4>✗ Common Confusions</h4>
+      <ul>
+        <li>"Ability to attract electrons inside a bond" → That's electronegativity</li>
+        <li>"Energy lost to form a cation" → That's ionization energy</li>
+        <li>EA is not about bonded atoms — it's the transition from unbonded to anion</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>How EA Affects Ionic & Covalent Bonding</h3>
+  <p>When one atom has very high electron affinity and another has very low electron affinity, a bond is likely to form. The greater the difference between the two atoms, the more polar the bond. If the difference is large enough, the electron is transferred rather than shared — creating an ionic bond. Atoms with high EA gain electrons; atoms with low EA lose them.</p>
+
+  <h3>Factors That Influence Electron Affinity (& Electronegativity)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📏</div>
+      <h4>Atomic Size</h4>
+      <p>Greater distance between the nucleus and valence electrons reduces the attraction. Larger atoms → lower EA.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h4>Nuclear Charge</h4>
+      <p>More protons → greater pull on electrons → higher EA. Larger nuclear charge = smaller atomic radius.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h4>Electron Shielding</h4>
+      <p>Inner electrons between the nucleus and valence shell reduce the effective nuclear attraction. More shielding → lower EA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 02: WHAT IS EN -->
+<section id="what" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">What Is Electronegativity?</h2>
+  </div>
+
+  <div class="highlight">
+    <p><strong>Electronegativity (EN)</strong> is the pull that atoms have on shared or transferred electrons when inside a chemical bond. Higher EN = stronger pull on the electrons.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📐</div>
+      <h4>How It's Measured</h4>
+      <p>Measured on the <strong>Pauling scale</strong>, a relative, dimensionless (qualitative) scale ranging from <strong>0.7 to 4.0</strong>. It is not measured in units like kJ/mol.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <h4>Where to Find It</h4>
+      <p>Listed on the periodic table, typically below the atomic number. The exact position varies between different periodic tables.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔤</div>
+      <h4>Abbreviation</h4>
+      <p>Electronegativity is commonly abbreviated as <strong>EN</strong>. The difference between two elements' electronegativities is written as <strong>ΔEN</strong>.</p>
+    </div>
+  </div>
+
+  <h3>Electronegativity vs. Electron Affinity — Key Differences</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Electronegativity (EN)</th>
+          <th>Electron Affinity (EA)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>When does it apply?</strong></td><td>When atom is <em>inside</em> a bond</td><td>When atom transitions from unbonded → anion</td></tr>
+        <tr><td><strong>What does it measure?</strong></td><td>Pull on shared/transferred electrons</td><td>Energy released forming an anion</td></tr>
+        <tr><td><strong>Measurement type</strong></td><td>Qualitative, relative (Pauling scale)</td><td>Quantitative (kJ/mol)</td></tr>
+        <tr><td><strong>Periodic trend</strong></td><td>Same direction as EA</td><td>Same direction as EN</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Most & Least Electronegative Elements</h3>
+  <div class="compare-grid">
+    <div class="compare-card left">
+      <h4>🏆 Most Electronegative</h4>
+      <ul>
+        <li><strong>Fluorine (F)</strong> — EN ≈ 3.98</li>
+        <li>Top-right corner of periodic table</li>
+        <li>Pulls electrons hardest of any element</li>
+      </ul>
+    </div>
+    <div class="compare-card right">
+      <h4>📉 Least Electronegative</h4>
+      <ul>
+        <li><strong>Francium (Fr)</strong> — EN ≈ 0.7</li>
+        <li>Bottom-left corner of periodic table</li>
+        <li>Very weak pull on electrons</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: ΔEN -->
+<section id="difference" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Electronegativity Difference (ΔEN)</h2>
+  </div>
+
+  <p>The electronegativity difference (ΔEN) measures how unequally electrons are shared between two bonded atoms. It always gives a positive value.</p>
+
+  <div class="formula-box">
+    <div class="formula">ΔEN = |EN₁ − EN₂|</div>
+    <div class="formula-sub">Always take the absolute value — ΔEN is always ≥ 0</div>
+  </div>
+
+  <h3>How to Calculate ΔEN — Step by Step</h3>
+  <div class="highlight info">
+    <p><strong>Example: Fluorine (F) and Sodium (Na)</strong><br>
+    Step 1: Find EN values → EN<sub>F</sub> = 3.98, EN<sub>Na</sub> = 0.93<br>
+    Step 2: ΔEN = |3.98 − 0.93| = <strong>3.05</strong></p>
+  </div>
+
+  <h3>Practice Problems with Answers</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Bond</th><th>EN₁</th><th>EN₂</th><th>ΔEN</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>H and Cl</td><td>2.20 (H)</td><td>3.16 (Cl)</td><td>0.96</td></tr>
+        <tr><td>Na and Cl</td><td>0.93 (Na)</td><td>3.16 (Cl)</td><td>2.23</td></tr>
+        <tr><td>C and O</td><td>2.55 (C)</td><td>3.44 (O)</td><td>0.89</td></tr>
+        <tr><td>N and H</td><td>3.04 (N)</td><td>2.20 (H)</td><td>0.84</td></tr>
+        <tr><td>Mg and O</td><td>1.31 (Mg)</td><td>3.44 (O)</td><td>2.13</td></tr>
+        <tr><td>F and F</td><td>3.98</td><td>3.98</td><td>0.00</td></tr>
+        <tr><td>S and O</td><td>2.58 (S)</td><td>3.44 (O)</td><td>0.86</td></tr>
+        <tr><td>Al and Cl</td><td>1.61 (Al)</td><td>3.16 (Cl)</td><td>1.55</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight warn">
+    <p><strong>Important:</strong> Only metals + nonmetals, or two nonmetals, can bond. Two metals form metallic bonds, not ionic or covalent ones — keep this in mind when creating bond pairs.</p>
+  </div>
+</section>
+
+<!-- SECTION 04: BOND TYPES -->
+<section id="bonds" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2 class="section-title">Bond Classifications by ΔEN</h2>
+  </div>
+
+  <p>Once you calculate ΔEN, you can classify the bond into one of three types. These classifications exist on a spectrum — a bond with ΔEN = 0.42 and one with ΔEN = 1.63 are both "polar covalent" but behave very differently.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ΔEN Range</th>
+          <th>Bond Type</th>
+          <th>Electron Sharing</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0.00 – 0.40</td>
+          <td><span class="badge badge-green">Non-polar Covalent</span></td>
+          <td>Equal sharing</td>
+          <td>Cl–Cl (ΔEN = 0)</td>
+        </tr>
+        <tr>
+          <td>0.41 – 1.70</td>
+          <td><span class="badge badge-yellow">Polar Covalent</span></td>
+          <td>Unequal sharing</td>
+          <td>H–Cl (ΔEN = 0.96)</td>
+        </tr>
+        <tr>
+          <td>&gt; 1.70</td>
+          <td><span class="badge badge-red">Ionic</span></td>
+          <td>Full transfer of electron</td>
+          <td>Na–Cl (ΔEN = 2.23)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Properties by Bond Type</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Non-polar Covalent</th>
+          <th>Polar Covalent</th>
+          <th>Ionic</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Melting/Boiling Point</td><td>Low</td><td>Medium</td><td>High</td></tr>
+        <tr><td>Bond Strength</td><td>Weak</td><td>Medium</td><td>High</td></tr>
+        <tr><td>Viscosity</td><td>Low</td><td>Medium</td><td>High</td></tr>
+        <tr><td>Soluble in Water (polar)</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Soluble in Oil (non-polar)</td><td>Yes</td><td>No</td><td>No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight warn">
+    <p><strong>Critical limitation of ΔEN classification:</strong> ΔEN-based classification does NOT account for the natural tendency of metals to transfer electrons to nonmetals. Iron (Fe, a metal) + Sulfur (S, a nonmetal) gives ΔEN = 0.7 (polar covalent by the scale), but in reality they form an ionic bond because Fe is a metal. Always use element type (metal vs. nonmetal) as the primary rule unless a question specifically involves electronegativity values.</p>
+  </div>
+
+  <h3>Why Ionic Bonds Are an "Extreme" Case of Polarity</h3>
+  <p>Ionic bonds are essentially polar bonds taken to an extreme. As ΔEN increases, the electron is pulled further from one atom until it is fully transferred. This is why ionic substances share properties with polar substances — for example, both dissolve in polar solvents like water.</p>
+
+  <h3>Double & Triple Bonds</h3>
+  <p>Forming a double or triple bond does not change the electronegativity of either atom. The distribution of electrons is still determined solely by the EN values of the two elements — adding more electrons to share doesn't shift which atom pulls harder.</p>
+</section>
+
+<!-- SECTION 05: POLARITY -->
+<section id="polarity" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2 class="section-title">Polarity & Bond Properties</h2>
+  </div>
+
+  <div class="highlight">
+    <p><strong>Polarity</strong> means having two uneven or opposite poles of charge distribution — one end is relatively negative (more electrons), one end is relatively positive (fewer electrons).</p>
+  </div>
+
+  <h3>What Makes a Bond Polar?</h3>
+  <p>A bond is polar when ΔEN > 0.40. The electrons are pulled more toward the more electronegative atom, creating partial charges. The greater the ΔEN, the stronger and more polar the bond — which leads to higher melting/boiling points and greater viscosity.</p>
+
+  <h3>Molecular Polarity — Bonds vs. Shape</h3>
+  <p>A molecule's overall polarity depends on <em>both</em> the types of bonds it has AND its shape:</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🧲</div>
+      <h4>Polar Molecule</h4>
+      <p>Must have polar bonds AND an asymmetrical (asymmetric) molecular shape. The partial charges don't cancel out.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚖️</div>
+      <h4>Non-polar Molecule</h4>
+      <p>Either has non-polar bonds (any shape), or has polar bonds with a perfectly symmetrical shape where all partial charges cancel each other out.</p>
+    </div>
+  </div>
+
+  <h3>Why Does Symmetry Matter?</h3>
+  <p>When a molecule is symmetrical and has polar bonds, each bond's partial charge is opposed by an equal charge pointing in the exact opposite direction — they cancel, giving a net charge of zero (non-polar molecule). Asymmetry means they don't cancel, and the molecule remains polar.</p>
+
+  <h3>Solubility: "Like Dissolves Like"</h3>
+  <div class="highlight info">
+    <p><strong>Rule:</strong> Polar substances dissolve in polar solvents. Non-polar substances dissolve in non-polar solvents. This is why oil (non-polar) doesn't dissolve in water (polar) — their bond types are incompatible.</p>
+  </div>
+</section>
+
+<!-- SECTION 06: SYMBOLS -->
+<section id="communicate" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2 class="section-title">Communicating Electronegativity</h2>
+  </div>
+
+  <p>Chemists use four key symbols and notations to communicate electronegativity within a bond. Each applies to specific bond types.</p>
+
+  <div class="symbol-grid">
+    <div class="symbol-card">
+      <span class="symbol-big">ΔEN</span>
+      <div class="symbol-name">Electronegativity Difference</div>
+      <div class="symbol-desc">Quantifies the difference in pull between two bonded atoms. Calculated as |EN₁ − EN₂|. Used for all bond types.</div>
+      <div class="symbol-when">All bond types</div>
+    </div>
+    <div class="symbol-card">
+      <span class="symbol-big">δ+/δ−</span>
+      <div class="symbol-name">Partial Charges (Delta)</div>
+      <div class="symbol-desc">Shows partial positive (δ+, lower EN, fewer electrons) and partial negative (δ−, higher EN, more electrons) charges.</div>
+      <div class="symbol-when">Polar covalent only</div>
+    </div>
+    <div class="symbol-card">
+      <span class="symbol-big">+/−</span>
+      <div class="symbol-name">Absolute Charges</div>
+      <div class="symbol-desc">Shows full positive (+) and negative (−) charges on ions after electron transfer. The lower EN atom becomes + and higher EN becomes −.</div>
+      <div class="symbol-when">Ionic bonds only</div>
+    </div>
+    <div class="symbol-card">
+      <span class="symbol-big">⊣→</span>
+      <div class="symbol-name">Dipole Vector</div>
+      <div class="symbol-desc">Arrow pointing from the less electronegative atom to the more electronegative atom. The cross-end (⊣) is at the less electronegative side.</div>
+      <div class="symbol-when">Polar covalent only</div>
+    </div>
+  </div>
+
+  <h3>Worked Example — H–Cl Bond (Polar Covalent, ΔEN = 0.96)</h3>
+  <div class="highlight info">
+    <p>
+      EN<sub>Cl</sub> = 3.16 (higher EN) → <strong>δ−</strong> end<br>
+      EN<sub>H</sub> = 2.20 (lower EN) → <strong>δ+</strong> end<br>
+      Dipole vector points from H → Cl<br>
+      Written as: <strong>δ+ H ⊣→ Cl δ−</strong>
+    </p>
+  </div>
+
+  <div class="key-facts">
+    <div class="key-facts-title">Rules for symbol usage</div>
+    <div class="fact-row">
+      <div class="fact-label">Polar Covalent</div>
+      <div class="fact-value">Use δ+/δ− partial charges AND dipole vector arrow</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Ionic</div>
+      <div class="fact-value">Use absolute +/− charges only (no dipole vector — electrons fully transferred, not spread)</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Non-polar Covalent</div>
+      <div class="fact-value">No charges, no dipole vector (electrons shared equally)</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 07: TRENDS -->
+<section id="trends" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <h2 class="section-title">Electronegativity Periodic Trends</h2>
+  </div>
+
+  <div class="highlight warn">
+    <p><strong>Remember:</strong> These are general trends — they are not always perfectly accurate. When asked to compare specific elements, always use actual EN values from the periodic table rather than relying solely on trend direction.</p>
+  </div>
+
+  <div class="trend-box">
+    <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" style="max-width:320px">
+      <!-- Periodic table outline -->
+      <rect x="20" y="20" width="260" height="160" rx="8" fill="#f4f1eb" stroke="#b0a090" stroke-width="1.5"/>
+      <!-- Grid lines -->
+      <line x1="20" y1="50" x2="280" y2="50" stroke="#d0c5b5" stroke-width="0.5"/>
+      <line x1="20" y1="80" x2="280" y2="80" stroke="#d0c5b5" stroke-width="0.5"/>
+      <line x1="20" y1="110" x2="280" y2="110" stroke="#d0c5b5" stroke-width="0.5"/>
+      <line x1="20" y1="140" x2="280" y2="140" stroke="#d0c5b5" stroke-width="0.5"/>
+      <!-- EN gradient overlay (conceptual) -->
+      <defs>
+        <linearGradient id="enGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4a6741" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#4a6741" stop-opacity="0.5"/>
+        </linearGradient>
+        <linearGradient id="enGrad2" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#3a5e32" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#3a5e32" stop-opacity="0.05"/>
+        </linearGradient>
+      </defs>
+      <rect x="20" y="20" width="260" height="160" rx="8" fill="url(#enGrad)" opacity="0.6"/>
+      <rect x="20" y="20" width="260" height="160" rx="8" fill="url(#enGrad2)" opacity="0.5"/>
+      <!-- Fluorine marker -->
+      <circle cx="265" cy="35" r="10" fill="#3d6b35" opacity="0.9"/>
+      <text x="265" y="39" text-anchor="middle" font-size="9" fill="white" font-weight="600">F</text>
+      <!-- Francium marker -->
+      <circle cx="35" cy="165" r="10" fill="#c09050" opacity="0.7"/>
+      <text x="35" y="169" text-anchor="middle" font-size="9" fill="white" font-weight="600">Fr</text>
+      <!-- Right arrow (increases left to right) -->
+      <line x1="40" y1="190" x2="260" y2="190" stroke="#3d6b35" stroke-width="2" marker-end="url(#arrowGreen)"/>
+      <text x="150" y="200" text-anchor="middle" font-size="10" fill="#3d6b35" font-weight="500">EN increases →</text>
+      <!-- Up arrow (increases bottom to top) -->
+      <line x1="8" y1="170" x2="8" y2="30" stroke="#3d6b35" stroke-width="2" marker-end="url(#arrowGreen)"/>
+      <text x="-80" y="105" transform="rotate(-90,8,105)" font-size="10" fill="#3d6b35" font-weight="500" text-anchor="middle">EN increases ↑</text>
+      <defs>
+        <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#3d6b35"/>
+        </marker>
+      </defs>
+    </svg>
+    <p style="font-size:0.85rem; color:var(--text-muted); text-align:center; margin-top:0.5rem;">EN increases left → right across a period, and bottom → top within a group</p>
+  </div>
+
+  <h3>Why These Trends Exist</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Left → Right (same period)</h4>
+      <p>Atomic radius decreases and nuclear charge increases across a period. Smaller atom + more protons = stronger pull on electrons = higher EN.</p>
+    </div>
+    <div class="card">
+      <h4>Bottom → Top (same group)</h4>
+      <p>Going up a group, atomic radius decreases and electron shielding decreases. Fewer inner electron shells = valence electrons feel the nucleus more strongly = higher EN.</p>
+    </div>
+  </div>
+
+  <h3>EN vs. EA Trends</h3>
+  <p>Both electronegativity and electron affinity follow the same periodic trends because both fundamentally measure the relationship between atoms and electrons. The key difference: EN is a qualitative, relative measure of electron pull within a bond; EA is a quantitative measure (kJ/mol) of energy released forming an anion from an unbonded atom. Both are necessary because they serve different applications in chemistry.</p>
+</section>
+
+<!-- SECTION 08: CONNECTIONS -->
+<section id="connections" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <h2 class="section-title">Connections to Other Units</h2>
+  </div>
+
+  <h3>EN → Bonding</h3>
+  <p>Electronegativity drives the formation of bonds by creating potential energy. Atoms bond to reach a more stable, lower-energy state. Bonds with larger ΔEN form first because they release more energy and create greater stability. The higher the ΔEN, the stronger the resulting bond, which also means higher melting/boiling points and more viscosity.</p>
+
+  <div class="highlight info">
+    <p><strong>Polar molecules</strong> have dipole–dipole attractions between them. <strong>Non-polar molecules</strong> are governed by weaker London Dispersion Forces (LDF). <strong>Ionic compounds</strong> form lattice structures with extremely strong ion–ion attraction — no discrete molecules.</p>
+  </div>
+
+  <h3>EN → Molecular Polarity & Intermolecular Forces</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Bond Type in Molecule</th><th>Molecular Shape</th><th>Molecule Polarity</th><th>Intermolecular Force</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Non-polar bonds</td><td>Any</td><td>Non-polar</td><td>London Dispersion Forces</td></tr>
+        <tr><td>Polar bonds</td><td>Symmetrical</td><td>Non-polar (charges cancel)</td><td>London Dispersion Forces</td></tr>
+        <tr><td>Polar bonds</td><td>Asymmetrical</td><td>Polar</td><td>Dipole–Dipole</td></tr>
+        <tr><td>Ionic bonds</td><td>Lattice (no molecule)</td><td>Full charges</td><td>Ion–Ion Attraction</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>EN → Solubility</h3>
+  <p>Electronegativity difference determines bond polarity, which determines molecular polarity, which determines solubility. The rule is simple: <strong>like dissolves like</strong>. Polar molecules dissolve in polar solvents (water). Non-polar molecules dissolve in non-polar solvents (oils). This is why oil and water don't mix — water is polar (bent shape with polar O–H bonds), and oil is non-polar (symmetric hydrocarbons).</p>
+
+  <h3>EN → Periodic Trends</h3>
+  <p>Electronegativity is itself a periodic trend — it is determined by atomic radius, nuclear charge, and electron shielding, all of which are periodic trends from Unit 1. This creates an interconnected web: atomic number → nuclear charge → atomic radius → electron shielding → electronegativity → bond type → molecular polarity → solubility.</p>
+</section>
+
+<!-- SECTION 09: REAL WORLD -->
+<section id="realworld" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <h2 class="section-title">Electronegativity in the Real World</h2>
+  </div>
+
+  <div class="rw-grid">
+    <div class="rw-card">
+      <div class="rw-icon">💊</div>
+      <h4>Medicine & Drug Design</h4>
+      <p>Atoms with high EN (O, F) create polar bonds that help drugs dissolve in blood and bind to target molecules. Iodine's EN properties make it useful in X-ray and CT scan contrast agents. EN also determines how quickly a drug breaks down — affecting dosage and safety.</p>
+    </div>
+    <div class="rw-card">
+      <div class="rw-icon">🧹</div>
+      <h4>Cleaning Products</h4>
+      <p>Soaps and detergents exploit polarity: one end of the molecule is polar (attracts water), the other is non-polar (attracts oils). EN difference creates this dual character, allowing cleaning products to surround oil droplets and wash them away with water.</p>
+    </div>
+    <div class="rw-card">
+      <div class="rw-icon">🔋</div>
+      <h4>Batteries & Energy</h4>
+      <p>EN determines how easily an atom gains or loses electrons — the basis of electrochemical reactions. Battery design relies on choosing materials with the right EN to drive electron flow through a circuit.</p>
+    </div>
+    <div class="rw-card">
+      <div class="rw-icon">🏗️</div>
+      <h4>Material Properties</h4>
+      <p>ΔEN determines bond type (polar, non-polar, ionic), which determines physical properties like melting point, conductivity, and hardness. This is why salt (ionic) has a high melting point, plastic (non-polar covalent) melts easily, and metals conduct electricity.</p>
+    </div>
+    <div class="rw-card">
+      <div class="rw-icon">🔩</div>
+      <h4>Super Glue</h4>
+      <p>Cyanoacrylate (super glue) works because of extreme electronegativity — the highly electronegative atoms in the molecule react rapidly with moisture (water molecules) on surfaces, triggering a chain reaction that creates a powerful polymer bond almost instantly.</p>
+    </div>
+    <div class="rw-card">
+      <div class="rw-icon">🌊</div>
+      <h4>Why Oil & Water Don't Mix</h4>
+      <p>Water (H₂O) is polar — O has EN 3.44 vs H's 2.20, giving ΔEN = 1.24 and an asymmetric bent shape. Oil is non-polar. Since like dissolves like, these two substances remain separated — a direct consequence of electronegativity difference.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary" class="fade-in">
+  <div class="section-header">
+    <div class="section-num">✓</div>
+    <h2 class="section-title">Complete Summary</h2>
+  </div>
+
+  <div class="key-facts">
+    <div class="key-facts-title">Everything you need to know — at a glance</div>
+    <div class="fact-row">
+      <div class="fact-label">Electronegativity</div>
+      <div class="fact-value">The pull atoms have on shared/transferred electrons when inside a bond. Higher EN = stronger pull.</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Scale</div>
+      <div class="fact-value">Pauling scale, 0.7 – 4.0, qualitative and dimensionless (no units).</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Most electronegative</div>
+      <div class="fact-value">Fluorine (F) ≈ 3.98. Least: Francium (Fr) ≈ 0.7.</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">ΔEN formula</div>
+      <div class="fact-value">ΔEN = |EN₁ − EN₂| — always positive.</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Non-polar covalent</div>
+      <div class="fact-value">ΔEN 0–0.40 · Weak bond · Low MP/BP · Soluble in non-polar solvents</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Polar covalent</div>
+      <div class="fact-value">ΔEN 0.41–1.70 · Medium bond · Partial charges (δ+/δ−) · Dipole vector · Soluble in water</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Ionic</div>
+      <div class="fact-value">ΔEN > 1.70 · Strongest bond · Full charges (+/−) · High MP/BP · Soluble in water</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">EN trends</div>
+      <div class="fact-value">Increases left → right across periods; increases bottom → top within groups.</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Dipole vector</div>
+      <div class="fact-value">Points from less electronegative → more electronegative. Only for polar covalent bonds.</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Molecular polarity</div>
+      <div class="fact-value">Requires polar bonds AND asymmetric shape. Non-polar = non-polar bonds OR polar bonds with symmetric shape.</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">Like dissolves like</div>
+      <div class="fact-value">Polar dissolves in polar; non-polar dissolves in non-polar. Explains oil + water separation.</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">EN vs EA</div>
+      <div class="fact-value">EN = pull while bonded (qualitative); EA = energy released forming anion (quantitative, kJ/mol). Same periodic trends.</div>
+    </div>
+    <div class="fact-row">
+      <div class="fact-label">ΔEN limitation</div>
+      <div class="fact-value">Doesn't account for metal vs. nonmetal tendency. Always check element types first unless question specifies EN.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES SECTION -->
+<section id="resources" class="fade-in" style="padding: 3rem 0 2rem;">
+  <div class="section-header">
+    <div class="section-num">🔗</div>
+    <h2 class="section-title">Learning Resources</h2>
+  </div>
+  <p>All interactive tools, games, and references used in this learning guide.</p>
+
+  <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+
+    <a href="https://anav-d-patel.github.io/electronegativity-demonstration/" target="_blank" class="resource-card">
+      <div class="resource-icon">🧪</div>
+      <div class="resource-body">
+        <div class="resource-title">EN Demonstration </div>
+        <div class="resource-desc">Adjust electronegativity sliders and watch electron distribution change in real time. Explore different element pairings.</div>
+        <div class="resource-tag">Interactive Simulation</div>
+      </div>
+    </a>
+
+    <a href="https://electronegativity.anavpatel.com" target="_blank" class="resource-card">
+      <div class="resource-icon">🎲</div>
+      <div class="resource-body">
+        <div class="resource-title">Electronegativity Monopoly</div>
+        <div class="resource-desc">Play the custom EN Monopoly game. Set to 10-minute time limit and try without assists for full challenge.</div>
+        <div class="resource-tag">Game · 10 min</div>
+      </div>
+    </a>
+
+    <a href="https://create.kahoot.it/share/electronegativity-kahoot/cfc9b45f-9cfa-4bb2-a066-39aaa1d20ff8" target="_blank" class="resource-card">
+      <div class="resource-icon">⚡</div>
+      <div class="resource-body">
+        <div class="resource-title">Electronegativity Kahoot</div>
+        <div class="resource-desc">Competitive quiz game — have a periodic table on hand. Use phones, tablets, or laptops to play.</div>
+        <div class="resource-tag">Quiz Game · Multiplayer</div>
+      </div>
+    </a>
+
+    <a href="https://anav-d-patel.github.io/EN-Review/" target="_blank" class="resource-card">
+      <div class="resource-icon">🃏</div>
+      <div class="resource-body">
+        <div class="resource-title">Flash Cards (Quizlet)</div>
+        <div class="resource-desc">20 flash cards covering all key EN definitions and concepts. Great for recall practice and spaced repetition.</div>
+        <div class="resource-tag">Flash Cards · 50 cards</div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1d-h5prnbtThCGUQV1jyo_9RD0Cu7SElP/view?usp=share_link" target="_blank" class="resource-card">
+      <div class="resource-icon">📝</div>
+      <div class="resource-body">
+        <div class="resource-title">Worksheet</div>
+        <div class="resource-desc">Optional practice worksheet on electronegativity and polarity. Ask Dr. Loney for a printout or use the digital version.</div>
+        <div class="resource-tag">Practice Worksheet</div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1XAIqw7BFfQtuFKH3hhJNn42Q5fFxBVDA/view?usp=sharing" target="_blank" class="resource-card">
+      <div class="resource-icon">✅</div>
+      <div class="resource-body">
+        <div class="resource-title">Worksheet Answers</div>
+        <div class="resource-desc">Full answer key for the electronegativity and polarity practice worksheet. Check here once you've completed the worksheet.</div>
+        <div class="resource-tag">Answer Key</div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/19Q1vFdfD9d-IBf8JsA_uC0qj0Nz2SoLS/view?usp=share_link" target="_blank" class="resource-card">
+      <div class="resource-icon">📊</div>
+      <div class="resource-body">
+        <div class="resource-title">Periodic Table Trends Review</div>
+        <div class="resource-desc">Review all Unit 1 periodic trends: ionization energy, electron affinity, atomic radius, and ionic radius.</div>
+        <div class="resource-tag">Review</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Electronegativity Learning Guide · Created by <strong>Anav, Martin, Dorian & Devan</strong></p>
+  <p style="margin-top:0.4rem; font-size:0.8rem;">Chemistry · Bonding Unit · Pauling Scale · Bond Polarity · Periodic Trends</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
